@@ -41,13 +41,10 @@
   align-items: center;
   appearance: none;
   -webkit-appearance: none;
-  background: transparent !important;
-  background-color: transparent !important;
   background-image: none;
-  border: 0 !important;
-  border-color: transparent !important;
+  border: 0;
+  border-color: transparent;
   border-radius: 4px;
-  box-shadow: none !important;
   color: var(--nav-item-color, var(--text-muted));
   cursor: pointer;
   display: grid;
@@ -62,13 +59,27 @@
   width: 100%;
 }
 
+/*
+ * File rows are <button> elements, and core styles give such a button a filled
+ * background and a shadow at rest, on hover and on a mobile tap, and a shadow
+ * ring on keyboard focus. These three-class selectors (0,3,0) outrank the
+ * strongest of those core rules, button:not(.clickable-icon).mobile-tap
+ * (0,2,1), without a priority flag, so a theme or snippet with an equally
+ * specific selector can restyle the rows.
+ */
+.newest-files .newest-files__list .newest-files__item {
+  background: transparent;
+  background-color: transparent;
+  box-shadow: none;
+}
+
 .newest-files__item--no-time {
   grid-template-columns: minmax(0, 1fr) auto;
 }
 
-.newest-files__item:hover,
-.newest-files__item:focus-visible {
-  background: var(--nav-item-background-hover, var(--background-modifier-hover)) !important;
+.newest-files .newest-files__list .newest-files__item:hover,
+.newest-files .newest-files__list .newest-files__item:focus-visible {
+  background: var(--nav-item-background-hover, var(--background-modifier-hover));
   color: var(--nav-item-color-hover, var(--text-muted));
 }
 

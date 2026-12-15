@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- Style file rows without `!important`, so themes and CSS snippets can override them; the default look is unchanged.
+
 ## 0.1.6 - 2026-11-16
 
 - Maintenance verification for Obsidian 1.15.1 on macOS desktop.
