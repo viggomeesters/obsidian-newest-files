@@ -17,7 +17,7 @@ After publishing a release, `./scripts/check.sh --release` (needs `gh`) verifies
 
 Keep the plugin one-purpose: Newest Files is a local newest-file navigation view. Do not bundle unrelated File Explorer, viewer, or file-management behavior into this plugin.
 
-Never test plugin runtime artifacts in the main Life OS vault. Use only the Windows-local `obsidian-test-vault` documented in the README.
+Never test plugin runtime artifacts in your main vault. Use only the Windows-local `obsidian-test-vault` documented in the README.
 
 ## Releasing
 

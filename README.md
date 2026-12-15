@@ -67,7 +67,7 @@ Safety boundaries:
 
 - Refuses any target that does not end in `obsidian-test-vault/.obsidian/plugins/newest-files`.
 - Refuses a test vault that sits inside another vault.
-- Does not write to the main Life OS vault.
+- Does not write to your main vault.
 
 Optional dry run:
 
