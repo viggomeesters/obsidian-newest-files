@@ -130,13 +130,14 @@ npm run smoke:cdp
 npm run community:check
 ```
 
-GitHub release assets must include exactly the Obsidian runtime files:
+GitHub release assets are the Obsidian runtime files plus their checksums:
 
 - `main.js`
 - `manifest.json`
 - `styles.css`
+- `SHA256SUMS.txt`
 
-The release tag must match `manifest.json.version`.
+The release tag must match `manifest.json.version`. `./scripts/release-local.sh <version>` builds these from a clean clone of `main`, tags and publishes; see [CONTRIBUTING.md](CONTRIBUTING.md#releasing).
 
 
 [Obsidian 1.15.1 assessment: checked source, local results and remaining host validation](docs/obsidian-1.15.1.md).
