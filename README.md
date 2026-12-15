@@ -37,7 +37,7 @@ This means:
 ```bash
 npm install
 npm run build
-npm run sync:test-vault
+npm run sync:test-vault -- --target path/to/obsidian-test-vault/.obsidian/plugins/newest-files
 npm run lint
 npm run typecheck
 npm test
@@ -52,14 +52,10 @@ The generated `main.js`, `manifest.json` and `styles.css` are the files Obsidian
 Use the sync command to build and copy the runtime artifacts to the Windows-local test vault only:
 
 ```bash
-npm run sync:test-vault
+npm run sync:test-vault -- --target path/to/obsidian-test-vault/.obsidian/plugins/newest-files
 ```
 
-Target (the default is `DEFAULT_TARGET` in `scripts/sync-test-vault.mjs`):
-
-```text
-path/to/obsidian-test-vault/.obsidian/plugins/newest-files
-```
+There is no default target. Pass `--target`, or set the environment variable `NEWEST_FILES_TEST_VAULT_PLUGIN_DIR` to that folder; without either the command stops with a message.
 
 The command copies only:
 
@@ -69,15 +65,14 @@ The command copies only:
 
 Safety boundaries:
 
-- Refuses any target containing `Syncthing/vault`.
-- Refuses any target that is not inside `obsidian-test-vault/.obsidian/plugins/newest-files`.
+- Refuses any target that does not end in `obsidian-test-vault/.obsidian/plugins/newest-files`.
+- Refuses a test vault that sits inside another vault.
 - Does not write to the main Life OS vault.
 
-Optional dry run / explicit target:
+Optional dry run:
 
 ```bash
-npm run sync:test-vault -- --dry-run
-npm run sync:test-vault -- --target path/to/obsidian-test-vault/.obsidian/plugins/newest-files
+npm run sync:test-vault -- --target path/to/obsidian-test-vault/.obsidian/plugins/newest-files --dry-run
 ```
 
 ## CDP smoke route on Windows/WSL
@@ -125,7 +120,7 @@ npm run lint
 npm run typecheck
 npm test
 npm run build
-npm run sync:test-vault
+npm run sync:test-vault -- --target path/to/obsidian-test-vault/.obsidian/plugins/newest-files
 npm run smoke:cdp
 npm run community:check
 ```

@@ -6,7 +6,8 @@ import process from "node:process";
 
 const PLUGIN_ID = "newest-files";
 const TEST_VAULT_NAME = "obsidian-test-vault";
-const DEFAULT_TARGET = `/mnt/c/Users/viggo/github/${TEST_VAULT_NAME}/.obsidian/plugins/${PLUGIN_ID}`;
+const PLUGIN_FOLDER = `${TEST_VAULT_NAME}/.obsidian/plugins/${PLUGIN_ID}`;
+const TARGET_ENV = "NEWEST_FILES_TEST_VAULT_PLUGIN_DIR";
 const ARTIFACTS = ["main.js", "manifest.json", "styles.css"];
 
 const args = parseArgs(process.argv.slice(2));
@@ -16,7 +17,14 @@ if (args.help) {
   process.exit(0);
 }
 
-const target = path.resolve(String(args.target ?? process.env.NEWEST_FILES_TEST_VAULT_PLUGIN_DIR ?? DEFAULT_TARGET));
+const rawTarget = args.target ?? process.env[TARGET_ENV];
+if (!rawTarget) {
+  console.error(
+    `No target given. Pass --target /path/to/${PLUGIN_FOLDER} or set ${TARGET_ENV} to that folder.`,
+  );
+  process.exit(1);
+}
+const target = path.resolve(String(rawTarget));
 const dryRun = Boolean(args["dry-run"]);
 
 await assertSafeTarget(target);
@@ -51,19 +59,31 @@ function parseArgs(rawArgs) {
 
 async function assertSafeTarget(targetPath) {
   const normalized = targetPath.replaceAll("\\", "/").toLowerCase();
-  if (normalized.includes("syncthing/vault")) {
-    throw new Error(`Refusing to sync into main Syncthing vault path: ${targetPath}`);
-  }
-  if (!normalized.includes(`/${TEST_VAULT_NAME}/.obsidian/plugins/${PLUGIN_ID}`)) {
-    throw new Error(
-      `Refusing unsafe target. Expected a ${TEST_VAULT_NAME}/.obsidian/plugins/${PLUGIN_ID} path, got: ${targetPath}`,
-    );
+  if (!normalized.endsWith(`/${PLUGIN_FOLDER}`)) {
+    throw new Error(`Refusing unsafe target. Expected a path ending in ${PLUGIN_FOLDER}, got: ${targetPath}`);
   }
 
-  const vaultRoot = targetPath.slice(0, targetPath.indexOf(`${TEST_VAULT_NAME}`) + TEST_VAULT_NAME.length);
+  const vaultRoot = path.resolve(targetPath, "../../..");
+  if (path.basename(vaultRoot).toLowerCase() !== TEST_VAULT_NAME) {
+    throw new Error(`Refusing unsafe target. Expected a path ending in ${PLUGIN_FOLDER}, got: ${targetPath}`);
+  }
+  await assertNotInsideAnotherVault(vaultRoot, targetPath);
   const vaultStat = await fs.stat(vaultRoot).catch(() => null);
   if (!vaultStat?.isDirectory()) {
     throw new Error(`Test vault root does not exist or is not a directory: ${vaultRoot}`);
+  }
+}
+
+async function assertNotInsideAnotherVault(vaultRoot, targetPath) {
+  let dir = path.dirname(vaultRoot);
+  for (;;) {
+    const config = await fs.stat(path.join(dir, ".obsidian")).catch(() => null);
+    if (config?.isDirectory()) {
+      throw new Error(`Refusing a target inside another vault (${dir}): ${targetPath}`);
+    }
+    const parent = path.dirname(dir);
+    if (parent === dir) return;
+    dir = parent;
   }
 }
 
@@ -107,5 +127,5 @@ async function copyArtifacts(targetPath, dryRun) {
 }
 
 function printHelp() {
-  console.log(`Usage: npm run sync:test-vault -- [--target /path/to/obsidian-test-vault/.obsidian/plugins/newest-files] [--dry-run]\n\nBuilds Newest Files and copies main.js, manifest.json, and styles.css into the Windows-local obsidian-test-vault plugin folder.\nRefuses targets containing Syncthing/vault or targets that are not inside obsidian-test-vault/.obsidian/plugins/newest-files.\nDefault target: ${DEFAULT_TARGET}\n`);
+  console.log(`Usage: npm run sync:test-vault -- --target /path/to/${PLUGIN_FOLDER} [--dry-run]\n\nBuilds Newest Files and copies main.js, manifest.json, and styles.css into the plugin folder of the test vault.\nThe target comes from --target or the environment variable ${TARGET_ENV}; there is no default.\nRefuses targets that do not end in ${PLUGIN_FOLDER} and test vaults that sit inside another vault.\n`);
 }

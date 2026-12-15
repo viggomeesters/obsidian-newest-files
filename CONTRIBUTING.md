@@ -1,6 +1,6 @@
 # Contributing
 
-Run `./scripts/check.sh`, `npm run sync:test-vault`, `npm run smoke:cdp`, and `npm run community:check` before opening a PR.
+Run `./scripts/check.sh`, `npm run sync:test-vault -- --target <test vault plugin folder>`, `npm run smoke:cdp`, and `npm run community:check` before opening a PR.
 
 ```bash
 npm ci
