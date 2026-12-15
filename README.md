@@ -55,10 +55,10 @@ Use the sync command to build and copy the runtime artifacts to the Windows-loca
 npm run sync:test-vault
 ```
 
-Default target:
+Target (the default is `DEFAULT_TARGET` in `scripts/sync-test-vault.mjs`):
 
 ```text
-/mnt/c/Users/viggo/github/obsidian-test-vault/.obsidian/plugins/newest-files
+path/to/obsidian-test-vault/.obsidian/plugins/newest-files
 ```
 
 The command copies only:
@@ -77,12 +77,12 @@ Optional dry run / explicit target:
 
 ```bash
 npm run sync:test-vault -- --dry-run
-npm run sync:test-vault -- --target /mnt/c/Users/viggo/github/obsidian-test-vault/.obsidian/plugins/newest-files
+npm run sync:test-vault -- --target path/to/obsidian-test-vault/.obsidian/plugins/newest-files
 ```
 
 ## CDP smoke route on Windows/WSL
 
-Use this route to prove the plugin through Obsidian's real Electron UI instead of only proving that the process is open. It targets the Windows-local test vault only: `C:\Users\viggo\github\obsidian-test-vault`.
+Use this route to prove the plugin through Obsidian's real Electron UI instead of only proving that the process is open. It targets the Windows-local test vault only (`obsidian-test-vault`).
 
 1. Build/copy the plugin runtime into the test vault plugin folder.
 2. Close any Obsidian instance that was started without CDP.
