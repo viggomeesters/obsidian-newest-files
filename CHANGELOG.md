@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.1.7] - 2026-12-15
 
 - Style file rows without `!important`, so themes and CSS snippets can override them; the default look is unchanged.
 
