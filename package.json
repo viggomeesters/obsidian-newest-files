@@ -14,8 +14,8 @@
   "homepage": "https://github.com/viggomeesters/obsidian-newest-files#readme",
   "type": "module",
   "scripts": {
-    "build": "node esbuild.config.mjs production",
-    "dev": "node esbuild.config.mjs",
+    "build": "tsc --noEmit && node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --dev",
     "build:test": "esbuild src/core.ts --bundle --platform=node --format=esm --outfile=dist/core.mjs && esbuild src/main.ts --bundle --platform=node --format=cjs --external:obsidian --outfile=dist/main.cjs",
     "lint": "node scripts/lint.mjs && eslint . --max-warnings=0",
     "typecheck": "tsc --noEmit",
